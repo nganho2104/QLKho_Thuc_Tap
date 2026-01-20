@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\HangHoa;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,14 +12,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(HangHoaTableSeeder::class);
-        // $this->call(LoaiHangTableSeeder::class);
-
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // Tạo dữ liệu theo thứ tự để đảm bảo relationships
+        $this->call([
+            UserSeeder::class,
+            LoaiNguyenLieuTableSeeder::class,
+            NhaCungCapTableSeeder::class,
+            NguyenLieuTableSeeder::class,
+            CoSoTableSeeder::class,
+            HistoricalDataSeeder::class,
+            PhieuNhapTableSeeder::class,
+            ChiTietPhieuNhapTableSeeder::class,
+            PhieuXuatTableSeeder::class,
+            ChiTietPhieuXuatTableSeeder::class,
+            UpdateTonKhoSeeder::class,
+            XuatKhoWarningSeeder::class,
+        ]);
     }
 }

@@ -13,7 +13,6 @@ class NguyenLieuTableSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('nguyen_lieu')->truncate();
         \App\Models\NguyenLieu::factory()->count(50)->create();
     }
 }

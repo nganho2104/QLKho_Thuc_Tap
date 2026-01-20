@@ -48,6 +48,16 @@
                         <li>
                             <button class="btn btn-icon btn-md btn-zoom d-sm-inline-flex" data-bs-toggle="offcanvas" data-bs-target="#notify">
                                 <em class="icon ni ni-bell"></em>
+                                @php
+                                    try {
+                                        $canhBaoCount = \App\Models\CanhBao::where('Trang_Thai', 'CHUA_DOC')->count();
+                                    } catch (\Exception $e) {
+                                        $canhBaoCount = 0;
+                                    }
+                                @endphp
+                                @if($canhBaoCount > 0)
+                                    <span class="badge bg-danger">{{ $canhBaoCount }}</span>
+                                @endif
                             </button>
                         </li>
                         <li class="dropdown">
@@ -101,17 +111,34 @@
         <h5 class="offcanvas-title" id="offcanvasTopLabel">Thông tin mới</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"aria-label="Close"></button>
     </div>
     <div class="offcanvas-body" data-simplebar>
-        <ul class="nk-schedule">
-            <li class="nk-schedule-item">
-                <div class="nk-schedule-item-inner">
-                    <div class="nk-schedule-symbol active"></div>
-                    <div class="nk-schedule-content"><span class="smaller">4:23 PM</span>
-                        <a href="">
-                            <div class="h6">Invitation for creative designs pattern</div>
-                        </a>
+        @php
+            $canhBaoList = \App\Models\CanhBao::where('Trang_Thai', 'CHUA_DOC')->latest()->take(5)->get();
+        @endphp
+        @if($canhBaoList->count() > 0)
+            <ul class="nk-schedule">
+                @foreach($canhBaoList as $cb)
+                <li class="nk-schedule-item">
+                    <div class="nk-schedule-item-inner">
+                        <div class="nk-schedule-symbol active"></div>
+                        <div class="nk-schedule-content">
+                            <span class="smaller">{{ $cb->created_at->diffForHumans() }}</span>
+                            <a href="{{ route('canh-bao.index') }}">
+                                <div class="h6">{{ $cb->Loai }}</div>
+                                <p class="text-muted small">{{ $cb->Noi_Dung }}</p>
+                            </a>
+                        </div>
                     </div>
-                </div>
-            </li>
-        </ul>
+                </li>
+                @endforeach
+            </ul>
+            <div class="text-center mt-3">
+                <a href="{{ route('canh-bao.index') }}" class="btn btn-primary btn-sm">Xem tất cả cảnh báo</a>
+            </div>
+        @else
+            <div class="text-center py-4">
+                <em class="icon ni ni-bell-off text-muted" style="font-size: 3rem;"></em>
+                <p class="text-muted mt-2">Không có cảnh báo mới</p>
+            </div>
+        @endif
     </div>
 </div>

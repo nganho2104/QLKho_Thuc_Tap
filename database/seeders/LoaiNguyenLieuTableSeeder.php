@@ -12,6 +12,6 @@ class LoaiNguyenLieuTableSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\LoaiNguyenLieu::factory()->count(10)->create();
+        \App\Models\LoaiNguyenLieu::factory()->count(13)->create();
     }
 }

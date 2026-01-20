@@ -85,6 +85,72 @@
                                 <span class="nk-menu-text">Thống kê</span>
                             </a>
                         </li>
+
+                        <li class="{{ request()->is('canh-bao*') ? 'active' : '' }}">
+                            <a href="{{ route('canh-bao.index') }}" class="nk-menu-link">
+                                <span class="nk-menu-icon">
+                                    <em class="icon ni ni-bell"></em>
+                                </span>
+                                <span class="nk-menu-text">Cảnh báo</span>
+                                @php
+                                    try {
+                                        $canhBaoCount = \App\Models\CanhBao::where('Trang_Thai', 'CHUA_DOC')->count();
+                                    } catch (\Exception $e) {
+                                        $canhBaoCount = 0;
+                                    }
+                                @endphp
+                                @if($canhBaoCount > 0)
+                                    <span class="badge bg-danger ms-auto">{{ $canhBaoCount }}</span>
+                                @endif
+                            </a>
+                        </li>
+
+                        <li class="{{ request()->is('smart*') ? 'active' : '' }}">
+                            <a href="#" class="nk-menu-link nk-menu-toggle">
+                                <span class="nk-menu-icon">
+                                    <em class="icon ni ni-spark"></em>
+                                </span>
+                                <span class="nk-menu-text">Thông Minh</span>
+                            </a>
+                            <ul class="nk-menu-sub">
+                                <li class="{{ request()->is('smart/dashboard') ? 'active' : '' }}">
+                                    <a href="{{ route('smart.dashboard') }}" class="nk-menu-link">
+                                        <span class="nk-menu-text">Dashboard Thông Minh</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('smart/alerts') ? 'active' : '' }}">
+                                    <a href="{{ route('smart.alerts') }}" class="nk-menu-link">
+                                        <span class="nk-menu-text">Cảnh Báo Thông Minh</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('smart/forecast') ? 'active' : '' }}">
+                                    <a href="{{ route('smart.forecast') }}" class="nk-menu-link">
+                                        <span class="nk-menu-text">Dự Đoán Nhu Cầu</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('smart/abc-analysis') ? 'active' : '' }}">
+                                    <a href="{{ route('smart.abc') }}" class="nk-menu-link">
+                                        <span class="nk-menu-text">Phân Tích ABC</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('smart/auto-order') ? 'active' : '' }}">
+                                    <a href="{{ route('smart.auto-order') }}" class="nk-menu-link">
+                                        <span class="nk-menu-text">Đặt Hàng Tự Động</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('smart/supplier-analysis') ? 'active' : '' }}">
+                                    <a href="{{ route('smart.supplier') }}" class="nk-menu-link">
+                                        <span class="nk-menu-text">Phân Tích NCC</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('smart/storage-optimization') ? 'active' : '' }}">
+                                    <a href="{{ route('smart.storage') }}" class="nk-menu-link">
+                                        <span class="nk-menu-text">Tối Ưu Vị Trí</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
                         @can('user')
                             <li class="{{ request()->is('tai-khoan*') ? 'active' : '' }}">
                                 <a href="{{ route('tai-khoan.index') }}" class="nk-menu-link">

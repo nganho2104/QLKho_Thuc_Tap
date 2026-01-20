@@ -16,5 +16,6 @@ class CanhBao extends Model
         'Noi_Dung',
         'Muc_Do',
         'Trang_Thai',
+        'da_doc',
     ];
 }

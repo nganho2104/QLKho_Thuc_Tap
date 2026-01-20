@@ -9,11 +9,18 @@ use App\Models\LoaiNguyenLieu;
 use App\Models\NguyenLieu;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use App\Services\CanhBaoService;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        // Kiểm tra và tạo cảnh báo tự động
+        CanhBaoService::checkTonKhoThap();
+        // CanhBaoService::checkHangCanDate(); // Cần thêm cột Han_Su_Dung vào NguyenLieu
+
+        $canhBao = CanhBaoService::getChuaDoc();
+
         $today = date('Y-m-d');
 
         $tien_xuat_kho = ChiTietPhieuXuat::whereDate('created_at', $today)
@@ -43,7 +50,7 @@ class DashboardController extends Controller
         ->orderBy('Tong_Luong_Xuat', 'desc')
         ->get();
         // dd($so_luong_xuat);
-        return view('dashboard', compact('so_luong_nguyen_lieu', 'so_luong_het_hang', 'tien_nhap_kho', 'tien_xuat_kho','so_luong_loai_nguyen_lieu','so_luong_xuat'));
+        return view('dashboard', compact('so_luong_nguyen_lieu', 'so_luong_het_hang', 'tien_nhap_kho', 'tien_xuat_kho','so_luong_loai_nguyen_lieu','so_luong_xuat', 'canhBao'));
     }
 
     public function thongKeNhapXuatHangThang()

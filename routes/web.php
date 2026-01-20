@@ -12,8 +12,10 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CoSoController;
+use App\Http\Controllers\CanhBaoController;
 use App\Http\Controllers\Api\NhapKhoController;
 use App\Http\Controllers\Api\XuatKhoController;
+use App\Http\Controllers\SmartController;
 
 /*
 |--------------------------------------------------------------------------
@@ -125,6 +127,20 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/nguyen-lieu', [NguyenLieuController::class, 'import'])->name('api.them-nguyen-lieu.import');
     Route::get('/doanh-thu', [DashboardController::class, 'thongKeNhapXuatHangThang'])->name('api.doanh-thu');
 
+    Route::get('/canh-bao', [CanhBaoController::class, 'index'])->name('canh-bao.index');
+    Route::post('/canh-bao/{id}/da-doc', [CanhBaoController::class, 'markAsRead'])->name('canh-bao.mark-read');
+
+    // Smart Warehouse Features
+    Route::prefix('smart')->group(function () {
+        Route::get('/dashboard', [SmartController::class, 'dashboard'])->name('smart.dashboard');
+        Route::get('/forecast', [SmartController::class, 'forecast'])->name('smart.forecast');
+        Route::get('/abc-analysis', [SmartController::class, 'abcAnalysis'])->name('smart.abc');
+        Route::get('/supplier-analysis', [SmartController::class, 'supplierAnalysis'])->name('smart.supplier');
+        Route::get('/auto-order', [SmartController::class, 'autoOrder'])->name('smart.auto-order');
+        Route::get('/storage-optimization', [SmartController::class, 'storageOptimization'])->name('smart.storage');
+        Route::get('/alerts', [SmartController::class, 'alerts'])->name('smart.alerts');
+        Route::post('/run-tasks', [SmartController::class, 'runSmartTasks'])->name('smart.run-tasks');
+    });
 
 });
 

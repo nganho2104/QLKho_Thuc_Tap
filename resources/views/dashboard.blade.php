@@ -105,6 +105,24 @@
                             </div>
                         </div>
                     </div>
+
+                    @if($canhBao->count() > 0)
+                    <div class="row g-gs">
+                        <div class="col-xxl-12">
+                            <div class="card h-100 border-danger">
+                                <div class="card-header text-white text-bg-danger">Cảnh Báo</div>
+                                <div class="card-body">
+                                    @foreach($canhBao as $cb)
+                                    <div class="alert alert-warning" role="alert">
+                                        <strong>{{ $cb->Loai }}:</strong> {{ $cb->Noi_Dung }}
+                                        <small class="text-muted">({{ $cb->created_at->diffForHumans() }})</small>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endif
                 </div>
             </div>
         </div>

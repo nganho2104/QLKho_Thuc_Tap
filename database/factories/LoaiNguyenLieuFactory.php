@@ -11,10 +11,27 @@ class LoaiNguyenLieuFactory extends Factory
 
     public function definition(): array
     {
+        $categories = [
+            'Thực phẩm',
+            'Đồ uống',
+            'Gia vị',
+            'Thủy sản',
+            'Rau củ',
+            'Thịt gia súc',
+            'Bánh kẹo',
+            'Sữa và sản phẩm từ sữa',
+            'Đồ khô',
+            'Trái cây tươi',
+            'Gạo và ngũ cốc',
+            'Hải sản',
+            'Đồ uống có gas',
+        ];
+
+        $category = $this->faker->unique()->randomElement($categories);
+
         return [
-            'Ma_Loai_Nguyen_Lieu' => LoaiNguyenLieu::generateMaLoaiNguyenLieu(),
-            'Ten_Loai_Nguyen_Lieu' => $this->faker->word,
-            'Mo_Ta' => $this->faker->sentence,
+            'Ten_Loai_Nguyen_Lieu' => $category,
+            'Mo_Ta' => 'Loại nguyên liệu ' . $category,
         ];
     }
 }

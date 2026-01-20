@@ -10,6 +10,7 @@ use App\Models\NguyenLieu;
 use Illuminate\Support\Facades\Validator;
 use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Support\Facades\DB;
+use App\Services\CanhBaoService;
 
 class XuatKhoController extends Controller
 {
@@ -105,6 +106,7 @@ class XuatKhoController extends Controller
             }
 
             if ($nguyenLieu->So_Luong_Ton < $soLuong) {
+                CanhBaoService::tao('XUAT_KHO', 'Xuất kho vượt tồn kho cho ' . $maNguyenLieu, 'NGHIEM_TRONG');
                 throw new \Exception(trans('messages.not_enough_stock') . " " . $maNguyenLieu);
             }
             ChiTietPhieuXuat::create([
